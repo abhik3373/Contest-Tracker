@@ -1,18 +1,7 @@
 import './globals.css';
-import { Geist, Geist_Mono } from 'next/font/google';
 import { ClerkProvider } from '@clerk/nextjs';
 import Navbar from './components/Navbar';
 import ServiceWorkerRegistrar from './components/ServiceWorkerRegistrar';
-
-const geistSans = Geist({
-  variable: '--font-geist-sans',
-  subsets: ['latin'],
-});
-
-const geistMono = Geist_Mono({
-  variable: '--font-geist-mono',
-  subsets: ['latin'],
-});
 
 export const metadata = {
   title: 'Contest Tracker',
@@ -35,7 +24,7 @@ export default function RootLayout({ children }) {
           <meta name="apple-mobile-web-app-title" content="ContestTracker" />
           <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
         </head>
-        <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
+        <body className="antialiased">
           {/* TASK 4: Register service worker (client component) */}
           <ServiceWorkerRegistrar />
           {children}
